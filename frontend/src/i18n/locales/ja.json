@@ -10,6 +10,7 @@
     "alphaZoo": "Alpha Zoo",
     "settings": "設定",
     "correlation": "相関行列",
+    "bitcoin": "ビットコイン",
     "sessions": "セッション",
     "newChat": "新規チャット",
     "noSessions": "セッションがありません",
@@ -451,6 +452,15 @@
     "method_pearson": "ピアソン",
     "method_spearman": "スピアマン",
     "failedToCompute": "相関の計算に失敗しました"
+  },
+  "bitcoin": {
+    "title": "ビットコイン",
+    "symbol": "シンボル",
+    "range": "期間",
+    "refresh": "更新",
+    "loading": "読み込み中...",
+    "source": "データソース",
+    "failedToLoad": "暗号資産の価格取得に失敗しました"
   },
   "alphaZoo": {
     "title": "Alpha Zoo",

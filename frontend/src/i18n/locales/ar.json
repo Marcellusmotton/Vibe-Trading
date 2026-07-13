@@ -10,6 +10,7 @@
     "alphaZoo": "Alpha Zoo",
     "settings": "الإعدادات",
     "correlation": "مصفوفة الارتباط",
+    "bitcoin": "بيتكوين",
     "sessions": "الجلسات",
     "newChat": "محادثة جديدة",
     "noSessions": "لا توجد جلسات بعد",
@@ -451,6 +452,15 @@
     "method_pearson": "بيرسون",
     "method_spearman": "سبيرمان",
     "failedToCompute": "فشل احتساب الارتباط"
+  },
+  "bitcoin": {
+    "title": "بيتكوين",
+    "symbol": "الرمز",
+    "range": "النطاق",
+    "refresh": "تحديث",
+    "loading": "جارٍ التحميل...",
+    "source": "المصدر",
+    "failedToLoad": "فشل تحميل سعر العملة الرقمية"
   },
   "alphaZoo": {
     "title": "Alpha Zoo",

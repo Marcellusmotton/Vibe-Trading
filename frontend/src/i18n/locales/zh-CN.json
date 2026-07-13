@@ -10,6 +10,7 @@
     "alphaZoo": "Alpha 因子库",
     "settings": "设置",
     "correlation": "相关性矩阵",
+    "bitcoin": "比特币",
     "sessions": "会话",
     "newChat": "新建对话",
     "noSessions": "暂无会话",
@@ -451,6 +452,15 @@
     "method_pearson": "皮尔逊相关",
     "method_spearman": "斯皮尔曼秩相关",
     "failedToCompute": "计算相关性失败"
+  },
+  "bitcoin": {
+    "title": "比特币",
+    "symbol": "交易对",
+    "range": "区间",
+    "refresh": "刷新",
+    "loading": "加载中...",
+    "source": "数据源",
+    "failedToLoad": "加载加密货币行情失败"
   },
   "alphaZoo": {
     "title": "Alpha 因子库",

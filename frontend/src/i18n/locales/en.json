@@ -15,6 +15,7 @@
     "alphaZoo": "Alpha Zoo",
     "settings": "Settings",
     "correlation": "Correlation Matrix",
+    "bitcoin": "Bitcoin",
     "sessions": "Sessions",
     "newChat": "New Chat",
     "noSessions": "No sessions yet",
@@ -456,6 +457,15 @@
     "compute": "Compute",
     "loading": "Computing...",
     "failedToCompute": "Failed to compute correlation"
+  },
+  "bitcoin": {
+    "title": "Bitcoin",
+    "symbol": "Symbol",
+    "range": "Range",
+    "refresh": "Refresh",
+    "loading": "Loading...",
+    "source": "Source",
+    "failedToLoad": "Failed to load crypto quote"
   },
   "alphaZoo": {
     "title": "Alpha Zoo",

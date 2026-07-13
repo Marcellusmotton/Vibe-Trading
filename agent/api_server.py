@@ -18,7 +18,7 @@ import time
 import csv
 import uuid
 import urllib.parse
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -1775,6 +1775,64 @@ async def get_correlation_matrix(
         raise HTTPException(status_code=400, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Correlation computation failed: {exc}")
+
+
+@app.get("/market/crypto")
+async def get_crypto_quote(
+    symbol: str = Query("BTC-USDT", description="Crypto pair, e.g. BTC-USDT, ETH-USDT"),
+    interval: str = Query("1D", description="Bar size: 1m/5m/15m/30m/1H/4H/1D"),
+    days: int = Query(90, description="Lookback window in days", ge=1, le=365),
+):
+    """Fetch recent crypto OHLCV bars plus a latest-price summary.
+
+    Uses the crypto data-loader fallback chain (OKX first, then ccxt/yfinance).
+    """
+    from backtest.loaders.registry import resolve_loader
+
+    symbol = symbol.strip().upper().replace("/", "-")
+    if not symbol:
+        raise HTTPException(status_code=400, detail="symbol is required")
+
+    end_date = datetime.utcnow().strftime("%Y-%m-%d")
+    start_date = (datetime.utcnow() - timedelta(days=days)).strftime("%Y-%m-%d")
+
+    try:
+        loader = resolve_loader("crypto")
+        data = loader.fetch([symbol], start_date, end_date, interval=interval)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Failed to fetch crypto data: {exc}")
+
+    df = data.get(symbol)
+    if df is None or df.empty:
+        raise HTTPException(status_code=404, detail=f"No data returned for {symbol}")
+
+    time_fmt = "%Y-%m-%d" if interval == "1D" else "%Y-%m-%d %H:%M:%S"
+    bars = [
+        {
+            "time": idx.strftime(time_fmt),
+            "open": float(row.open),
+            "high": float(row.high),
+            "low": float(row.low),
+            "close": float(row.close),
+            "volume": float(row.volume),
+        }
+        for idx, row in df.iterrows()
+    ]
+
+    latest = bars[-1]
+    prev = bars[-2] if len(bars) > 1 else None
+    change = latest["close"] - prev["close"] if prev else 0.0
+    change_pct = (change / prev["close"] * 100) if prev and prev["close"] else 0.0
+
+    return {
+        "symbol": symbol,
+        "source": loader.name,
+        "interval": interval,
+        "bars": bars,
+        "latest_price": latest["close"],
+        "change": change,
+        "change_pct": change_pct,
+    }
 
 
 def _terminate_current_process() -> None:

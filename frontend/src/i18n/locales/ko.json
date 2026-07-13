@@ -10,6 +10,7 @@
     "alphaZoo": "Alpha Zoo",
     "settings": "설정",
     "correlation": "상관 행렬",
+    "bitcoin": "비트코인",
     "sessions": "세션",
     "newChat": "새 채팅",
     "noSessions": "세션이 없습니다",
@@ -451,6 +452,15 @@
     "method_pearson": "피어슨",
     "method_spearman": "스피어만",
     "failedToCompute": "상관 계산에 실패했습니다"
+  },
+  "bitcoin": {
+    "title": "비트코인",
+    "symbol": "심볼",
+    "range": "기간",
+    "refresh": "새로고침",
+    "loading": "불러오는 중...",
+    "source": "데이터 소스",
+    "failedToLoad": "암호화폐 시세를 불러오지 못했습니다"
   },
   "alphaZoo": {
     "title": "Alpha Zoo",

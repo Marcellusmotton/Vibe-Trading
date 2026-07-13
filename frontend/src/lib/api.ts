@@ -221,6 +221,10 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ broker }),
     }),
+  getCryptoQuote: (symbol = "BTC-USDT", interval = "1D", days = 90) =>
+    request<CryptoQuote>(
+      `/market/crypto?symbol=${encodeURIComponent(symbol)}&interval=${encodeURIComponent(interval)}&days=${days}`
+    ),
 };
 
 // --- Swarm types ---
@@ -971,4 +975,15 @@ export interface MessageItem {
   created_at: string;
   linked_attempt_id?: string;
   metadata?: Record<string, unknown>;
+}
+
+/** Response of `GET /market/crypto`. */
+export interface CryptoQuote {
+  symbol: string;
+  source: string;
+  interval: string;
+  bars: PriceBar[];
+  latest_price: number;
+  change: number;
+  change_pct: number;
 }

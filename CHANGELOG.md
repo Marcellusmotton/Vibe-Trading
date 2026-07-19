@@ -6,6 +6,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **`apify` US-equity OHLCV loader** — a key-gated `get_market_data` source that
+  batches every requested ticker through a proxied Apify Yahoo Finance actor in
+  one call, for use when direct Yahoo/yfinance access is IP-banned. Gated on
+  `APIFY_API_TOKEN`; sits last among the key-gated US-equity fallbacks, before
+  `akshare`/`local`.
 
 ### Changed
 

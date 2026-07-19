@@ -37,6 +37,7 @@ per-source skill.
 | alphavantage | US equities | Yes (`ALPHAVANTAGE_API_KEY`) | Unrestricted | data-routing |
 | tiingo | US equities | Yes (`TIINGO_API_KEY`) | Unrestricted | data-routing |
 | fmp | US equities | Yes (`FMP_API_KEY`) | Unrestricted | data-routing |
+| apify | US equities | Yes (`APIFY_API_TOKEN`) | Proxied (Apify actor) | data-routing |
 
 ## Capability → Tool Routing
 
@@ -93,7 +94,8 @@ same-market sources automatically. Only set a concrete source when the user asks
 - **A-shares**: tencent / mootdx (never banned) > tushare (`TUSHARE_TOKEN`) >
   baostock / akshare > eastmoney (throttled).
 - **US stocks**: stooq / yahoo > tiingo / finnhub / fmp / alphavantage (key-gated) >
-  sina / eastmoney (throttled) > yfinance.
+  sina / eastmoney (throttled) > yfinance > apify (proxied last-resort, key-gated,
+  metered per Actor run — deepest in the chain).
 - **HK stocks**: tencent > eastmoney / yahoo > yfinance.
 - **Crypto**: okx (single exchange) > ccxt (multi-exchange).
 - **Futures / macro / forex**: tushare > akshare.
@@ -118,8 +120,9 @@ same-market sources automatically. Only set a concrete source when the user asks
   throttle/timeout, fall back to the same-market source above (tencent/baostock).
 - **Sina / Yahoo also throttle by IP** — same per-host wrapper, same fallback rule.
 - **Key-gated sources need their env key** (`FINNHUB_API_KEY`,
-  `ALPHAVANTAGE_API_KEY`, `TIINGO_API_KEY`, `FMP_API_KEY`, `FRED_API_KEY`,
-  `VIBE_TRADING_IWENCAI_KEY`, `TUSHARE_TOKEN`). If the key is absent the tool/loader
-  is unavailable — route to a free same-market source instead of erroring out.
+  `ALPHAVANTAGE_API_KEY`, `TIINGO_API_KEY`, `FMP_API_KEY`, `APIFY_API_TOKEN`,
+  `FRED_API_KEY`, `VIBE_TRADING_IWENCAI_KEY`, `TUSHARE_TOKEN`). If the key is
+  absent the tool/loader is unavailable — route to a free same-market source
+  instead of erroring out.
 - A single failing symbol or transient HTTP error is reported inside the envelope;
   it never aborts the surrounding batch.

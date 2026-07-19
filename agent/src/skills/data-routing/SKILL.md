@@ -37,6 +37,7 @@ per-source skill.
 | alphavantage | US equities | Yes (`ALPHAVANTAGE_API_KEY`) | Unrestricted | data-routing |
 | tiingo | US equities | Yes (`TIINGO_API_KEY`) | Unrestricted | data-routing |
 | fmp | US equities | Yes (`FMP_API_KEY`) | Unrestricted | data-routing |
+| apify | US equities | Yes (`APIFY_API_TOKEN`) | Unrestricted (via Apify proxy) | data-routing |
 
 ## Capability → Tool Routing
 

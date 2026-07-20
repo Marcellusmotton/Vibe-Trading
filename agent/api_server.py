@@ -1777,6 +1777,73 @@ async def get_correlation_matrix(
         raise HTTPException(status_code=500, detail=f"Correlation computation failed: {exc}")
 
 
+@app.get("/options/{ticker}/high-volume")
+async def get_high_volume_options(
+    ticker: str,
+    limit: int = Query(20, description="Max contracts to return", ge=1, le=100),
+    expirations: int = Query(4, description="Number of nearest expirations to scan", ge=1, le=8),
+):
+    """Scan the nearest expirations for a ticker and rank contracts by volume.
+
+    Fetches the options chain via the shared Yahoo Finance client for each of
+    the nearest ``expirations`` expiries, merges calls and puts, and returns
+    them sorted by contract volume (descending).
+    """
+    from backtest.loaders import yahoo_client
+
+    symbol = ticker.strip().upper()
+    if not symbol:
+        raise HTTPException(status_code=400, detail="ticker is required")
+
+    try:
+        first = yahoo_client.get_options(symbol)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"options data unavailable: {exc}")
+
+    all_expirations = [e for e in (first.get("expirationDates") or []) if e is not None]
+    scan_expirations = all_expirations[:expirations] if all_expirations else [None]
+
+    underlying_price = (first.get("quote") or {}).get("regularMarketPrice")
+    contracts: List[Dict[str, Any]] = []
+    for index, expiration in enumerate(scan_expirations):
+        try:
+            block_result = first if index == 0 else yahoo_client.get_options(symbol, expiration=expiration)
+        except Exception:
+            continue
+        options = block_result.get("options") or []
+        block = options[0] if options else {}
+        expiration_date = block.get("expirationDate", expiration)
+        for side, label in (("calls", "call"), ("puts", "put")):
+            for entry in block.get(side) or []:
+                if not isinstance(entry, dict):
+                    continue
+                contracts.append(
+                    {
+                        "contract_symbol": entry.get("contractSymbol"),
+                        "type": label,
+                        "strike": entry.get("strike"),
+                        "last_price": entry.get("lastPrice"),
+                        "bid": entry.get("bid"),
+                        "ask": entry.get("ask"),
+                        "volume": entry.get("volume") or 0,
+                        "open_interest": entry.get("openInterest") or 0,
+                        "implied_volatility": entry.get("impliedVolatility"),
+                        "in_the_money": entry.get("inTheMoney"),
+                        "expiration": expiration_date,
+                    }
+                )
+
+    contracts.sort(key=lambda c: c["volume"] or 0, reverse=True)
+
+    return {
+        "ticker": symbol,
+        "underlying_price": underlying_price,
+        "expirations_scanned": scan_expirations,
+        "contract_count": len(contracts),
+        "contracts": contracts[:limit],
+    }
+
+
 def _terminate_current_process() -> None:
     """Stop the current API process after the response has been sent."""
     time.sleep(0.25)

@@ -45,6 +45,7 @@ export default defineConfig(({ mode }) => {
         "/runs": apiProxy,
         "/correlation": apiProxyWithHtmlFallback,
         "^/alpha(?:/|$)": apiProxy,
+        "^/options/[^/]+/high-volume$": apiProxy,
       },
     },
     build: {

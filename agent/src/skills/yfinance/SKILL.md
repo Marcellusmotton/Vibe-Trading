@@ -30,6 +30,7 @@ one you need rather than loading them all:
 | [yahoo_client.get_options](yfinance/references/yahoo_client_get_options.md) | v7 option chain (expirations + calls/puts) |
 | [yahoo_client.search](yfinance/references/yahoo_client_search.md) | v1 instrument search by ticker/name |
 | [get_options_chain tool](yfinance/references/tool_get_options_chain.md) | Agent tool: US options ladder envelope |
+| [get_unusual_options_activity tool](yfinance/references/tool_get_unusual_options_activity.md) | Agent tool: flag unusual volume-vs-OI options contracts |
 | [get_stock_profile tool](yfinance/references/tool_get_stock_profile.md) | Agent tool: company profile/estimates/ownership envelope |
 
 > Path convention: `read_file` resolves paths with `skills/` as the root, so

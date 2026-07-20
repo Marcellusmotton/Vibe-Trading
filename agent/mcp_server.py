@@ -6,13 +6,14 @@ Zero API key required for HK/US/crypto research markets (yfinance, OKX,
 AKShare are free). Trading connector tools are profile-scoped and require the
 selected connector's own local app or OAuth setup.
 
-Surfaces 54 tools: skills, research goals, backtest/factor/options/pattern
+Surfaces 55 tools: skills, research goals, backtest/factor/options/pattern
 analysis, market data, fundamentals & capital-flow & news & discovery
 (get_fund_flow / get_dragon_tiger / get_northbound_flow / get_margin_trading /
 get_block_trades / get_shareholder_count / get_lockup_expiry / get_sector_info /
 get_research_reports / get_stock_news / get_sec_filings /
-get_financial_statements / get_options_chain / get_stock_profile /
-screen_market / search_symbol / get_macro_series / iwencai_search), read-only
+get_financial_statements / get_options_chain / get_unusual_options_activity /
+get_stock_profile / screen_market / search_symbol / get_macro_series /
+iwencai_search), read-only
 trading-connector reads, swarm orchestration, trade-journal and shadow-account
 analysis. Every exposed tool is read-only or research-only; no order-placing or
 order-cancelling tool is ever surfaced via MCP.
@@ -1391,6 +1392,42 @@ def get_options_chain(ticker: str, expiration: int | None = None) -> str:
         params["expiration"] = expiration
     registry = _get_registry()
     return registry.execute("get_options_chain", params)
+
+
+@mcp.tool
+def get_unusual_options_activity(
+    ticker: str,
+    expiration: int | None = None,
+    min_volume: int | None = None,
+    min_volume_oi_ratio: float | None = None,
+    top_n: int | None = None,
+) -> str:
+    """Scan a US-listed underlying's option chain for unusually high volume.
+
+    Flags contracts (one expiration) whose volume/open-interest ratio stands
+    out — a common signal of fresh positioning rather than closing existing
+    contracts — via Yahoo Finance. Read-only US options data.
+
+    Args:
+        ticker: US underlying symbol (e.g. "IBIT" or "IBIT.US").
+        expiration: Optional expiration as Unix epoch seconds (one of the
+            returned expirations). Omit for the nearest expiration.
+        min_volume: Minimum contract volume to be eligible. Default 100.
+        min_volume_oi_ratio: Minimum volume/open-interest ratio to flag.
+            Default 2.0.
+        top_n: Max flagged contracts returned. Default 20, capped at 100.
+    """
+    params: dict[str, Any] = {"ticker": ticker}
+    if expiration is not None:
+        params["expiration"] = expiration
+    if min_volume is not None:
+        params["min_volume"] = min_volume
+    if min_volume_oi_ratio is not None:
+        params["min_volume_oi_ratio"] = min_volume_oi_ratio
+    if top_n is not None:
+        params["top_n"] = top_n
+    registry = _get_registry()
+    return registry.execute("get_unusual_options_activity", params)
 
 
 @mcp.tool

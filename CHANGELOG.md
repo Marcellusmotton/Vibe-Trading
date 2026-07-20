@@ -6,6 +6,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **`get_unusual_options_activity` tool.** Read-only CLI/MCP tool that scans a
+  US-listed underlying's option chain (Yahoo Finance) and flags contracts
+  whose volume stands out relative to open interest — a common signal of
+  fresh positioning rather than closing of existing contracts. Configurable
+  `min_volume`, `min_volume_oi_ratio`, and `top_n` thresholds.
 
 ### Changed
 

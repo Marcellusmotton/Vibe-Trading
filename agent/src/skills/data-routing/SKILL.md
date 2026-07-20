@@ -59,6 +59,7 @@ is required only where listed (no key listed = free / no auth).
 | SEC filings (EDGAR) | `get_sec_filings` | US | — |
 | Financial statements | `get_financial_statements` | A-share, US, HK | — |
 | Options chain | `get_options_chain` | US | — |
+| Unusual options activity | `get_unusual_options_activity` | US | — |
 | Stock profile / fundamentals | `get_stock_profile` | US | — |
 | Market screen | `screen_market` | A-share | — |
 | Symbol search | `search_symbol` | A-share, US | — |

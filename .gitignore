@@ -19,6 +19,9 @@ agent/.env
 
 .claude/*
 !.claude/hooks.json
+!.claude/settings.json
+!.claude/hooks/
+!.claude/hooks/session-start.sh
 CLAUDE.md
 .vscode/
 learn-claude-code-main/

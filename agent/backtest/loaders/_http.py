@@ -177,3 +177,31 @@ def throttled_get_json(
     )
     response.raise_for_status()
     return response.json()
+
+
+def throttled_post_json(
+    url: str,
+    *,
+    host_key: str,
+    min_interval: float,
+    json_body: Any = None,
+    params: dict[str, Any] | None = None,
+    headers: dict[str, str] | None = None,
+    timeout: float = 15.0,
+) -> Any:
+    """Throttled POST with a JSON body that decodes the response as JSON.
+
+    Same spacing/session-reuse contract as :func:`throttled_get_json`, for
+    providers (e.g. Apify's actor-run endpoints) that require a POST with a
+    JSON payload rather than query-string params.
+    """
+    merged_headers = {"User-Agent": DEFAULT_USER_AGENT}
+    if headers:
+        merged_headers.update(headers)
+    _THROTTLE.wait(host_key, min_interval)
+    session = _session_for(host_key)
+    response = session.post(
+        url, params=params, json=json_body, headers=merged_headers, timeout=timeout,
+    )
+    response.raise_for_status()
+    return response.json()

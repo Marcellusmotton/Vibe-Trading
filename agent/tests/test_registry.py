@@ -154,7 +154,7 @@ class TestFallbackChains:
         ]
         assert FALLBACK_CHAINS["us_equity"] == [
             "yahoo", "stooq", "sina", "eastmoney", "yfinance", "tiingo", "fmp",
-            "finnhub", "alphavantage", "akshare", "local",
+            "finnhub", "alphavantage", "apify", "akshare", "local",
         ]
         assert FALLBACK_CHAINS["hk_equity"] == [
             "eastmoney", "yahoo", "futu", "yfinance", "akshare", "local",
